@@ -1,0 +1,237 @@
+/* Faithful A4 Cover Page Stylesheet (210mm x 297mm at 96 DPI: 793.7px x 1122.52px) */
+
+.a4-page {
+  width: 793.7px;
+  height: 1122.52px;
+  padding: 68.03px; /* 18mm (1020 twips) */
+  background: #ffffff;
+  color: #000000;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  --rubric-comment-height: 124.7px; /* 1871 twips = 33mm */
+  --semester-top-gap: 26px;
+  --semester-bottom-gap: 14px;
+  --info-row-height: 36px;
+}
+
+.export-offscreen-host .a4-page {
+  position: relative;
+}
+
+.a4-page.is-compact {
+  --rubric-comment-height: 98px;
+  --semester-top-gap: 16px;
+  --semester-bottom-gap: 10px;
+  --info-row-height: 32px;
+}
+
+.a4-page.is-ultra-compact {
+  --rubric-comment-height: 74px;
+  --semester-top-gap: 12px;
+  --semester-bottom-gap: 8px;
+  --info-row-height: 29px;
+}
+
+.cover-logo-wrap {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 13.33px; /* 200 twips = 10pt */
+  line-height: 0;
+}
+
+.cover-logo {
+  width: 309.9px; /* 2951999 EMU = 82.0mm */
+  height: 82.13px; /* 782280 EMU = 21.73mm */
+  object-fit: contain;
+  display: inline-block;
+}
+
+.cover-title {
+  font-family: "Calibri", "Carlito", "Segoe UI", Arial, sans-serif;
+  font-size: 34.67px; /* 26pt (sz=52) */
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: #000000;
+  margin: 5.33px 0 18.67px; /* before=80 twips (4pt), after=280 twips (14pt) */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cover-department {
+  font-family: "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif;
+  font-size: 16px; /* 12pt */
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: #000000;
+  margin: -10px 0 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Rubric Table (9864 twips = 657.6px) */
+.rubric-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif;
+  color: #000000;
+}
+
+.rubric-table th,
+.rubric-table td {
+  border: 1px solid #000000;
+  padding: 3px 6px;
+  font-weight: 700;
+  vertical-align: middle;
+  line-height: 1.15;
+}
+
+.rubric-table .col-criterion {
+  width: 28.16%;
+}
+
+.rubric-table .col-mark {
+  width: 6.33%;
+}
+
+.rubric-table .col-needs {
+  width: 16.09%;
+}
+
+.rubric-table .col-developing {
+  width: 13.22%;
+}
+
+.rubric-table .col-sufficient {
+  width: 12.64%;
+}
+
+.rubric-table .col-above {
+  width: 13.22%;
+}
+
+.rubric-table .col-total {
+  width: 10.34%;
+}
+
+.rubric-row-banner td {
+  height: 29.47px; /* 442 twips */
+  font-size: 15.33px; /* 11.5pt (sz=23) */
+  text-align: center;
+}
+
+.rubric-row-headers td {
+  height: 54.8px; /* 822 twips */
+  font-size: 14.67px; /* 11pt (sz=22) */
+  text-align: center;
+  vertical-align: top;
+  padding-top: 4px;
+}
+
+.rubric-row-pct td {
+  height: 29.47px; /* 442 twips */
+  font-size: 14.67px; /* 11pt */
+  text-align: center;
+}
+
+.rubric-row-criterion td {
+  height: 32.13px; /* 482 twips */
+  font-size: 14.67px; /* 11pt */
+}
+
+.rubric-row-criterion.is-tall td {
+  height: 47.27px; /* 709 twips (Organization and Formatting) */
+}
+
+.rubric-row-criterion td.cell-label {
+  text-align: left;
+}
+
+.rubric-row-criterion td.cell-mark {
+  text-align: center;
+}
+
+.rubric-row-total td {
+  height: 31px; /* 465 twips */
+  font-size: 14.67px; /* 11pt */
+}
+
+.rubric-row-total td.cell-total-label {
+  text-align: right;
+  padding-right: 8px;
+}
+
+.rubric-row-comments td {
+  height: var(--rubric-comment-height);
+  font-size: 14.67px; /* 11pt */
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Semester Line */
+.cover-semester {
+  font-family: "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif;
+  font-size: 21.33px; /* 16pt (sz=32) */
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  color: #000000;
+  margin-top: var(--semester-top-gap);
+  margin-bottom: var(--semester-bottom-gap);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Student & Course Info Grid (9865 twips, borderless) */
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: "Times New Roman", "Liberation Serif", "Nimbus Roman", Georgia, serif;
+  color: #000000;
+}
+
+.info-table col.info-left {
+  width: 44.83%; /* 4422 / 9865 */
+}
+
+.info-table col.info-right {
+  width: 55.17%; /* 5443 / 9865 */
+}
+
+.info-table td {
+  border: none;
+  padding: 4px 6px 4px 0;
+  height: var(--info-row-height);
+  font-size: 16.67px; /* 12.5pt (sz=25) */
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.info-table td.info-col-right {
+  padding-left: 8px;
+  padding-right: 0;
+}
+
+/* Offscreen clone used for 1:1 PNG rendering */
+.export-offscreen-host {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 793.7px;
+  height: 1122.52px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
