@@ -98,6 +98,7 @@
     teacherName: '',
     designation: '',
     submissionDate: '',
+    submissionDateCustomized: false,
   };
 
   function getTemplateById(id) {

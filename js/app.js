@@ -33,6 +33,14 @@
     return profile;
   }
 
+  function getTodayDmy() {
+    var now = new Date();
+    var dd = String(now.getDate()).padStart(2, '0');
+    var mm = String(now.getMonth() + 1).padStart(2, '0');
+    var yyyy = String(now.getFullYear());
+    return dd + '-' + mm + '-' + yyyy;
+  }
+
   function loadInitialState(specs) {
     cleanupLegacyStorage();
     var state = Object.assign({}, specs.EMPTY_DATA);
@@ -47,13 +55,17 @@
     } catch (err) {
       // Ignore storage errors (private mode / restricted origin)
     }
-    // Always autofill saved student profile fields if present
+    // Autofill saved student profile fields if present
     var profile = loadProfile(specs);
     specs.PROFILE_FIELDS.forEach(function (field) {
       if (!state[field] && profile[field]) {
         state[field] = profile[field];
       }
     });
+    // Autofill current local date unless user explicitly set/cleared a date
+    if (!state.submissionDateCustomized) {
+      state.submissionDate = getTodayDmy();
+    }
     return state;
   }
 
@@ -249,6 +261,7 @@
           syncTitleControls();
         }
         if (key === 'submissionDate') {
+          state.submissionDateCustomized = true;
           var iso = formatDmyToIsoDate(input.value);
           datePicker.value = iso || '';
         }
@@ -261,6 +274,7 @@
     datePicker.addEventListener('change', function () {
       if (datePicker.value) {
         state.submissionDate = formatIsoDateToDmy(datePicker.value);
+        state.submissionDateCustomized = true;
         dateInput.value = state.submissionDate;
         updatePreview();
         saveState(state, specs);
@@ -275,12 +289,14 @@
       saveState(state, specs);
     });
 
-    // Clear course/assignment fields while preserving autofilled student profile
+    // Clear course/assignment fields while preserving autofilled student profile and resetting date to today
     document.getElementById('btn-new-cover').addEventListener('click', function () {
       var preserved = {
         templateId: state.templateId,
         semesterSeason: state.semesterSeason,
         semesterYear: state.semesterYear,
+        submissionDate: getTodayDmy(),
+        submissionDateCustomized: false,
       };
       specs.PROFILE_FIELDS.forEach(function (field) {
         preserved[field] = state[field] || '';
